@@ -8,10 +8,19 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Settings from './pages/Settings';
 import Notifications from './pages/Notifications';
+import AdminDashboard from './pages/AdminDashboard';
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const token = useAuthStore((state) => state.token);
   return token ? <>{children}</> : <Navigate to="/login" />;
+}
+
+function RoleRouter() {
+  const user = useAuthStore((state) => state.user);
+  if (user?.role === 'ADMIN') {
+    return <Navigate to="/admin" replace />;
+  }
+  return <Dashboard />;
 }
 
 function App() {
@@ -45,7 +54,15 @@ function App() {
             path="/" 
             element={
               <PrivateRoute>
-                <Dashboard />
+                <RoleRouter />
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/admin" 
+            element={
+              <PrivateRoute>
+                <AdminDashboard />
               </PrivateRoute>
             } 
           />

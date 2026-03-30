@@ -1,9 +1,10 @@
 import { create } from 'zustand';
 
-interface User {
+export interface User {
   id: string;
-  email: string;
   name: string;
+  email: string;
+  role: 'USER' | 'ADMIN';
 }
 
 interface AuthState {

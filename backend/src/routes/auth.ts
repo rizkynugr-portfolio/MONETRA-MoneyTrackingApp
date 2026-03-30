@@ -27,7 +27,7 @@ router.post('/register', async (req, res) => {
       }
     });
 
-    res.status(201).json({ message: 'User created successfully', user: { id: user.id, email: user.email, name: user.name } });
+    res.status(201).json({ message: 'User created successfully', user: { id: user.id, email: user.email, name: user.name, role: user.role } });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Internal server error' });
@@ -53,7 +53,7 @@ router.post('/login', async (req, res) => {
     }
 
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET as string, { expiresIn: '1d' });
-    res.json({ token, user: { id: user.id, email: user.email, name: user.name } });
+    res.json({ token, user: { id: user.id, email: user.email, name: user.name, role: user.role } });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Internal server error' });

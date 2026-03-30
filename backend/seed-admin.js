@@ -13,14 +13,17 @@ async function seedAdmin() {
     
     console.log('Connected. Seeding admin user...');
 
-    const email = 'admin1@gmail.com';
+    const email = 'admin@monetra.com';
     const password = 'admin123';
-    const name = 'Admin';
+    const name = 'Admin Master';
     const hashedPassword = await bcrypt.hash(password, 10);
     const id = Date.now().toString(36) + Math.random().toString(36).substring(2);
 
+    // Delete existing admin if any to avoid duplication issues during seeding
+    await connection.query('DELETE FROM `User` WHERE `email` = ?', [email]);
+
     await connection.query(
-      'INSERT IGNORE INTO `User` (`id`, `email`, `password`, `name`, `updatedAt`) VALUES (?, ?, ?, ?, NOW())',
+      "INSERT INTO `User` (`id`, `email`, `password`, `name`, `role`, `updatedAt`) VALUES (?, ?, ?, ?, 'ADMIN', NOW())",
       [id, email, hashedPassword, name]
     );
 
